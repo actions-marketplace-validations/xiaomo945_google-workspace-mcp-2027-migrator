@@ -1,5 +1,5 @@
 name: 'Google Workspace MCP 2027 Migrator'
-description: 'Zero-upload static audit for the Feb 1, 2027 Google Workspace AI Tools Addendum: detects deprecated Gmail/Drive/Calendar agent REST calls and missing 30-day vector TTL caps.'
+description: 'Audit AI agents for Google Workspace Feb 1, 2027 MCP migration & 30-day vector TTL compliance.'
 author: 'Flying Hippo Tech'
 branding:
   icon: 'shield'
