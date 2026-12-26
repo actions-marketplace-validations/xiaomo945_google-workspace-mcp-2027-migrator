@@ -153,7 +153,7 @@ function activate(context) {
       treeProvider.update({ files: 1, ...res.summary });
       statusBar.text = res.summary.total === 0
         ? '$(pass) GWS MCP 2027: 0 issues'
-        : `$(warning) GWS MCP 2027: ${res.summary.critical}C/${res.summary.high}H/${res.summary.warn}W`;
+        : `$(warning) GWS MCP 2027: ${res.summary.critical}C/${res.summary.high}H/${res.summary.warn}W (Fix)`;
     }
     return res;
   };
@@ -204,13 +204,53 @@ function activate(context) {
       if (!res) return;
       await maybePromptReview();
       if (res.summary.total > 0) {
-        const choice = await vscode.window.showWarningMessage(
-          `Found ${res.summary.critical} Critical & ${res.summary.high} High Google Workspace Feb 1, 2027 migration risks.`,
-          'Export MCP Scaffold',
-          'Get $9 Starter Pass'
+        const pick = await vscode.window.showQuickPick(
+          [
+            {
+              label: '$(eye) Preview Google MCP 2027 Migration Fix & Scaffold (.md)',
+              description: `${res.summary.critical} Critical, ${res.summary.high} High, ${res.summary.warn} Warn before Feb 1, 2027`,
+              action: 'preview',
+            },
+            {
+              label: '$(file-code) Export Google MCP Scaffold, Markdown & SARIF to Workspace',
+              description: 'Writes .gws-mcp-migration/ artifacts',
+              action: 'scaffold',
+            },
+            {
+              label: '$(pass) 30-Day MCP Guard Starter Pass - $9 (Creem PDF/VAT Receipt)',
+              description: 'One-time pass, no auto-renew',
+              url: MCP_PASS_9_URL,
+            },
+            {
+              label: '$(checklist) 2027 Compliance Starter Pack - $9 (Creem)',
+              description: 'Company card friendly pack',
+              url: STARTER_PACK_9_URL,
+            },
+            {
+              label: '$(note) Copy 60s Manager Expense Note (PDF/VAT Receipt)',
+              description: 'Company card reimbursement wording',
+              action: 'expense',
+            },
+          ],
+          { placeHolder: `Google Workspace MCP 2027: ${res.summary.total} risk(s) - Preview migration or export scaffold` },
         );
-        if (choice === 'Export MCP Scaffold') vscode.commands.executeCommand('gwsMcpMigrator.generateScaffold');
-        if (choice === 'Get $9 Starter Pass') vscode.env.openExternal(vscode.Uri.parse(MCP_PASS_9_URL));
+        if (pick?.action === 'preview') {
+          const rel = vscode.workspace.asRelativePath(editor.document.uri).replace(/\\/g, '/');
+          const md = buildMigrationReportMarkdown(
+            1,
+            res.findings.map((f) => ({ file: rel, ...f })),
+            { critical: res.summary.critical, high: res.summary.high, warn: res.summary.warn },
+          );
+          const content = `${md}\n\n## Starter \`google-workspace-mcp-scaffold.json\`\n\`\`\`json\n${buildMcpScaffoldJson()}\n\`\`\`\n`;
+          const doc = await vscode.workspace.openTextDocument({ language: 'markdown', content });
+          await vscode.window.showTextDocument(doc, vscode.ViewColumn.Beside);
+        } else if (pick?.action === 'scaffold') {
+          await vscode.commands.executeCommand('gwsMcpMigrator.generateScaffold');
+        } else if (pick?.action === 'expense') {
+          await vscode.commands.executeCommand('gwsMcpMigrator.copyExpenseNote');
+        } else if (pick?.url) {
+          vscode.env.openExternal(vscode.Uri.parse(pick.url));
+        }
       } else {
         vscode.window.showInformationMessage('Google Workspace MCP 2027 Audit: 0 migration blockers in active file.');
       }

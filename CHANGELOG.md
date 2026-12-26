@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2 - 2026-12-26
+
+- Upgraded StatusBar click into an interactive QuickPick with local Markdown Google MCP migration report + JSON scaffold preview, alongside `$9` Creem Starter Pass options.
+- Tightened marketplace metadata (`<=180` char description, 10 focused keywords) for VS Code Marketplace + Open VSX parity.
+
 ## 1.0.1 - 2026-12-26
 
 - Added lazy `workspaceContains` (`package.json`, `pyproject.toml`, `requirements.txt`) and command triggers for automatic status bar cutoff alerting on workspace open.
