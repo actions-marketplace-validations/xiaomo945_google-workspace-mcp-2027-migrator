@@ -2,7 +2,7 @@
   "name": "google-workspace-mcp-2027-migrator",
   "displayName": "Google Workspace MCP 2027 Migrator",
   "description": "Local zero-upload scanner & GitHub Action for the Feb 1, 2027 Google Workspace AI Tools Addendum: detects deprecated Gmail/Drive/Calendar REST calls in AI agents, flags missing 30-day vector TTL caps, and scaffolds Google MCP configs.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "flyinghippo",
   "license": "MIT",
   "icon": "media/icon.png",
@@ -40,6 +40,15 @@
   ],
   "main": "./src/extension.js",
   "activationEvents": [
+    "onCommand:gwsMcpMigrator.scanActiveFile",
+    "onCommand:gwsMcpMigrator.scanWorkspace",
+    "onCommand:gwsMcpMigrator.generateScaffold",
+    "onCommand:gwsMcpMigrator.openToolkit",
+    "onCommand:gwsMcpMigrator.copyExpenseNote",
+    "onView:gwsMcpMigratorView",
+    "workspaceContains:**/package.json",
+    "workspaceContains:**/pyproject.toml",
+    "workspaceContains:**/requirements.txt",
     "onLanguage:javascript",
     "onLanguage:typescript",
     "onLanguage:javascriptreact",
@@ -47,8 +56,7 @@
     "onLanguage:python",
     "onLanguage:json",
     "onLanguage:jsonc",
-    "onLanguage:yaml",
-    "onView:gwsMcpMigratorView"
+    "onLanguage:yaml"
   ],
   "contributes": {
     "commands": [

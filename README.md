@@ -7,12 +7,13 @@
 
 Prepare AI agents for Google's **Feb 1, 2027 Workspace AI Tools Addendum** directly inside Cursor, Windsurf, VSCodium, and VS Code with **100% local zero-upload static scanning**. Company card friendly: instant Creem PDF/VAT receipt for 60-second expense reimbursement.
 
-> **Free Local Cutoff Scanner + Ready-to-Use MCP Scaffolds & Compliance Packs:**
-> - **2027 Compliance Starter Pack ($9 one-time via Creem)**: [Get $9 Starter Pack](https://www.creem.io/product/prod_4PLpRylHKkJvatLkeJQiUX)
-> - **30-Day MCP Guard Starter Pass ($9 one-time, no auto-renew via Creem)**: [Get $9 MCP Starter Pass](https://www.creem.io/product/prod_34dKCEf27Tx4xWTisGufUx)
-> - **MCP Security & Migration Starter ($19/mo via Creem)**: [Get $19/mo Starter](https://www.creem.io/product/prod_6NCTbAQpNbz0gJk1asA9P1)
-> - **MCP Security & Migration Pro ($49/yr via Creem)**: [Get $49/yr Pro](https://www.creem.io/product/prod_4jslo9QjLAJehF1jED0zLv)
-> - **Company Card Reimbursement**: Run `Google Workspace MCP 2027: Copy 60s Manager Expense Note (PDF/VAT Receipt)` in Command Palette.
+| Tier | Capabilities Included | Price | Instant Action (Company Card VAT Receipt) |
+| :--- | :--- | :---: | :--- |
+| **Free Cutoff Scanner + Scaffold** | Unlimited Feb 1 REST/SDK/Vector TTL scan + `.gws-mcp-migration/` scaffold + **Free Online Audit Toolkit** | `$0` | [Free Online Security Audit](https://tryouraitools.com/tools/vibecheck-rls-claude-audit/?utm_source=openvsx&utm_medium=readme&utm_campaign=gws_mcp_2027) · [Toolkit Hub](https://tryouraitools.com/kit/?utm_source=openvsx&utm_medium=readme&utm_campaign=gws_mcp_2027) |
+| **30-Day Compliance & MCP Pass** | 2027 Compliance Starter Pack (`$9`) + 30-Day MCP Guard Starter Pass (`$9` one-time, no auto-renew) | **`$9`** | [Compliance Pack ($9)](https://www.creem.io/product/prod_4PLpRylHKkJvatLkeJQiUX?utm_source=openvsx&utm_medium=readme&utm_campaign=gws_mcp_2027) · [MCP Pass ($9)](https://www.creem.io/product/prod_34dKCEf27Tx4xWTisGufUx?utm_source=openvsx&utm_medium=readme&utm_campaign=gws_mcp_2027) |
+| **MCP Security & Migration Pro** | Hosted MCP Guard & Team CI migration automation (`$19/mo` monthly or `$49/yr` annual bundle) | **`$19/mo` / `$49/yr`** | [Starter ($19/mo)](https://www.creem.io/product/prod_6NCTbAQpNbz0gJk1asA9P1?utm_source=openvsx&utm_medium=readme&utm_campaign=gws_mcp_2027) · [Annual Pro ($49/yr)](https://www.creem.io/product/prod_4jslo9QjLAJehF1jED0zLv?utm_source=openvsx&utm_medium=readme&utm_campaign=gws_mcp_2027) |
+
+> **60-Second Expense Approval**: Run `Google Workspace MCP 2027: Copy 60s Manager Expense Note (PDF/VAT Receipt)` in Command Palette.
 
 ## What Breaks on Feb 1, 2027?
 

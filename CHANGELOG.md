@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 - 2026-12-26
+
+- Added lazy `workspaceContains` (`package.json`, `pyproject.toml`, `requirements.txt`) and command triggers for automatic status bar cutoff alerting on workspace open.
+- Added above-the-fold Free vs `$9/$19/$49` comparison table with Open VSX UTM attribution and `tryouraitools.com` web tool links.
+
 ## 1.0.0 - 2026-12-26
 
 - Initial release of Google Workspace MCP 2027 Migrator for VS Code, Cursor, Windsurf, and VSCodium.
