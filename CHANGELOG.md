@@ -1,0 +1,8 @@
+# Changelog
+
+## 1.0.0 - 2026-12-26
+
+- Initial release of Google Workspace MCP 2027 Migrator for VS Code, Cursor, Windsurf, and VSCodium.
+- Zero-upload static scanner for the Feb 1, 2027 Google Workspace AI Tools Addendum (direct Gmail/Drive/Calendar REST calls, legacy Workspace SDKs in AI agents, missing 30-day vector TTL caps, broad OAuth scopes, and legacy MCP credentials).
+- Added 1-click `.gws-mcp-migration/` exporter (Google MCP JSON scaffold, Markdown audit report, and SARIF 2.1.0), Inline CodeLens, Status Bar counter, and 60s Manager Expense Note.
+- Added zero-injection GitHub Action (`action.yml`) and CLI runner (`src/cli.js`).

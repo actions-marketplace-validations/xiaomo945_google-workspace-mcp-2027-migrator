@@ -1,0 +1,45 @@
+# Google Workspace MCP 2027 Migrator (Open VSX, VS Code & GitHub Action)
+
+Prepare AI agents for Google's **Feb 1, 2027 Workspace AI Tools Addendum** directly inside Cursor, Windsurf, VSCodium, and VS Code with **100% local zero-upload static scanning**. Company card friendly: instant Creem PDF/VAT receipt for 60-second expense reimbursement.
+
+> **Free Local Cutoff Scanner + Ready-to-Use MCP Scaffolds & Compliance Packs:**
+> - **2027 Compliance Starter Pack ($9 one-time via Creem)**: [Get $9 Starter Pack](https://www.creem.io/product/prod_4PLpRylHKkJvatLkeJQiUX)
+> - **30-Day MCP Guard Starter Pass ($9 one-time, no auto-renew via Creem)**: [Get $9 MCP Starter Pass](https://www.creem.io/product/prod_34dKCEf27Tx4xWTisGufUx)
+> - **MCP Security & Migration Starter ($19/mo via Creem)**: [Get $19/mo Starter](https://www.creem.io/product/prod_6NCTbAQpNbz0gJk1asA9P1)
+> - **MCP Security & Migration Pro ($49/yr via Creem)**: [Get $49/yr Pro](https://www.creem.io/product/prod_4jslo9QjLAJehF1jED0zLv)
+> - **Company Card Reimbursement**: Run `Google Workspace MCP 2027: Copy 60s Manager Expense Note (PDF/VAT Receipt)` in Command Palette.
+
+## What Breaks on Feb 1, 2027?
+
+Under the **Google Workspace AI Tools Addendum** enforcement wave:
+1. AI agents calling direct **Gmail / Drive / Calendar / Docs REST APIs** (`gmail.googleapis.com`, `drive/v3`, `google.gmail()`, `discovery.build('drive')`) must migrate to official **Google MCP servers / Workspace CLI**.
+2. Derived embeddings and RAG vector stores ingesting Workspace content must enforce a **<= 30-day derived-data retention cap** (`2592000` seconds TTL).
+3. Over-broad OAuth scopes (`https://mail.google.com/`, `auth/drive`) violate least-privilege MCP tool boundaries.
+
+| Rule Code | Severity | What It Detects |
+| :--- | :---: | :--- |
+| `GWS_2027_DIRECT_REST_ENDPOINT` | CRITICAL / HIGH | Direct `gmail.googleapis.com`, `docs.googleapis.com`, `sheets.googleapis.com`, `googleapis.com/drive/v3` or `calendar/v3` endpoints |
+| `GWS_2027_AGENT_LEGACY_SDK` | CRITICAL | `googleapis` / `googleapiclient` SDK calls inside LangChain, OpenAI, Anthropic, `@google/genai`, CrewAI, or MCP agent files |
+| `GWS_2027_VECTOR_NO_30D_TTL` | CRITICAL | Pinecone, Qdrant, Weaviate, Chroma, pgvector, or Vectorize ingestion of Workspace data without a `<=30d` TTL guard |
+| `GWS_2027_BROAD_OAUTH_SCOPE` | HIGH | Broad `mail.google.com` or full `auth/drive` scopes instead of scoped MCP tool permissions |
+| `GWS_2027_LEGACY_MCP_CREDENTIAL` | WARN | Raw `GMAIL_REFRESH_TOKEN` / `GOOGLE_CLIENT_SECRET` env vars inside `mcp.json` |
+
+## 1-Click Local Scaffold & Audit Export
+
+Run **`Google Workspace MCP 2027: Export Migration Plan, MCP Scaffold & SARIF`** to generate `.gws-mcp-migration/`:
+- `google-workspace-mcp-scaffold.json`: Ready-to-edit Google Workspace MCP server config with `DERIVED_DATA_RETENTION_MAX_DAYS=30`
+- `migration-audit-report.md`: Executive remediation checklist for IT / DLP review
+- `migration-audit.sarif.json`: SARIF 2.1.0 report for GitHub Code Scanning
+
+## Companion GitHub Action (Free CI Cutoff Gate)
+
+```yaml
+- uses: xiaomo945/google-workspace-mcp-2027-migrator@v1
+  with:
+    path: '.'
+    fail-on: 'critical'
+    sarif-output: '.gws-mcp-migration/migration-audit.sarif.json'
+```
+
+## Related Compliance Toolkits
+- **Full 2027 Developer & Compliance Toolkit Catalog**: [tryouraitools.com/kit/](https://tryouraitools.com/kit/?utm_source=openvsx&utm_medium=ext&utm_campaign=gws_mcp_2027)

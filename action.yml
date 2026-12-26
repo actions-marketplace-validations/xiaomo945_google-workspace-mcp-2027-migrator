@@ -1,0 +1,51 @@
+name: 'Google Workspace MCP 2027 Migrator'
+description: 'Zero-upload static audit for the Feb 1, 2027 Google Workspace AI Tools Addendum: detects deprecated Gmail/Drive/Calendar agent REST calls and missing 30-day vector TTL caps.'
+author: 'Flying Hippo Tech'
+branding:
+  icon: 'shield'
+  color: 'blue'
+inputs:
+  path:
+    description: 'Directory or file path to audit'
+    required: false
+    default: '.'
+  fail-on:
+    description: 'Fail threshold: critical, high, warn, or none'
+    required: false
+    default: 'critical'
+  sarif-output:
+    description: 'Optional SARIF 2.1.0 output path'
+    required: false
+    default: ''
+  scaffold-dir:
+    description: 'Optional directory to write Google Workspace MCP scaffold and report'
+    required: false
+    default: ''
+  json:
+    description: 'Output machine-readable JSON (true or false)'
+    required: false
+    default: 'false'
+runs:
+  using: 'composite'
+  steps:
+    - name: Run Google Workspace MCP 2027 Migrator
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_SARIF_OUTPUT: ${{ inputs.sarif-output }}
+        INPUT_SCAFFOLD_DIR: ${{ inputs.scaffold-dir }}
+        INPUT_JSON: ${{ inputs.json }}
+      run: |
+        ARGS=(--path "$INPUT_PATH" --fail-on "$INPUT_FAIL_ON")
+        if [ -n "$INPUT_SARIF_OUTPUT" ]; then
+          ARGS+=(--sarif "$INPUT_SARIF_OUTPUT")
+        fi
+        if [ -n "$INPUT_SCAFFOLD_DIR" ]; then
+          ARGS+=(--scaffold-dir "$INPUT_SCAFFOLD_DIR")
+        fi
+        if [ "$INPUT_JSON" = "true" ]; then
+          ARGS+=(--json)
+        fi
+        node "$ACTION_PATH/src/cli.js" "${ARGS[@]}"

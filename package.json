@@ -1,0 +1,108 @@
+{
+  "name": "google-workspace-mcp-2027-migrator",
+  "displayName": "Google Workspace MCP 2027 Migrator",
+  "description": "Local zero-upload scanner & GitHub Action for the Feb 1, 2027 Google Workspace AI Tools Addendum: detects deprecated Gmail/Drive/Calendar REST calls in AI agents, flags missing 30-day vector TTL caps, and scaffolds Google MCP configs.",
+  "version": "1.0.0",
+  "publisher": "flyinghippo",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xiaomo945/google-workspace-mcp-2027-migrator.git"
+  },
+  "homepage": "https://tryouraitools.com/kit/?utm_source=openvsx&utm_medium=ext&utm_campaign=gws_mcp_2027",
+  "bugs": {
+    "url": "https://github.com/xiaomo945/google-workspace-mcp-2027-migrator/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "google-workspace",
+    "google-mcp",
+    "gmail-api",
+    "google-drive-api",
+    "mcp-migration",
+    "ai-agent",
+    "workspace-cli",
+    "dlp",
+    "compliance-2027",
+    "mcp",
+    "langchain",
+    "vector-ttl",
+    "cursor",
+    "windsurf",
+    "sarif"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescriptreact",
+    "onLanguage:python",
+    "onLanguage:json",
+    "onLanguage:jsonc",
+    "onLanguage:yaml",
+    "onView:gwsMcpMigratorView"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "gwsMcpMigrator.scanActiveFile",
+        "title": "Google Workspace MCP 2027: Scan Active File"
+      },
+      {
+        "command": "gwsMcpMigrator.scanWorkspace",
+        "title": "Google Workspace MCP 2027: Audit Workspace (Feb 1 Cutoff)"
+      },
+      {
+        "command": "gwsMcpMigrator.generateScaffold",
+        "title": "Google Workspace MCP 2027: Export Migration Plan, MCP Scaffold & SARIF"
+      },
+      {
+        "command": "gwsMcpMigrator.openToolkit",
+        "title": "Google Workspace MCP 2027: Open Compliance & MCP Toolkit"
+      },
+      {
+        "command": "gwsMcpMigrator.copyExpenseNote",
+        "title": "Google Workspace MCP 2027: Copy 60s Manager Expense Note (PDF/VAT Receipt)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "gws-mcp-migrator-sidebar",
+          "title": "GWS MCP 2027",
+          "icon": "media/sidebar-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "gws-mcp-migrator-sidebar": [
+        {
+          "id": "gwsMcpMigratorView",
+          "name": "Feb 1, 2027 Cutoff Findings"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Google Workspace MCP 2027 Migrator",
+      "properties": {
+        "gwsMcpMigrator.enableCodeLens": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show inline migration CodeLens actions above flagged Google Workspace AI REST or retention lines."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test tests/migrator.test.mjs",
+    "package": "node scripts/build-vsix.mjs"
+  }
+}
