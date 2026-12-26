@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3 - 2026-12-26
+
+- Upgraded StatusBar click into an interactive Google Workspace Feb 1, 2027 MCP Migration Webview Panel (`createWebviewPanel`) featuring CSS `blur(4px)` MCP scaffold & audit preview, live `secops-api.tryouraitools.com` verification, `$9` 30d Solo / `$49` 90d Team Pass (`prod_1CENIyBiLdpYRZkObnGTce`), and inline `ch_...` license activation.
+
 ## 1.0.2 - 2026-12-26
 
 - Upgraded StatusBar click into an interactive QuickPick with local Markdown Google MCP migration report + JSON scaffold preview, alongside `$9` Creem Starter Pass options.

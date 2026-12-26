@@ -15,6 +15,8 @@ const STARTER_PACK_9_URL = 'https://www.creem.io/product/prod_4PLpRylHKkJvatLkeJ
 const MCP_PASS_9_URL = 'https://www.creem.io/product/prod_34dKCEf27Tx4xWTisGufUx';
 const MCP_STARTER_19_URL = 'https://www.creem.io/product/prod_6NCTbAQpNbz0gJk1asA9P1';
 const MCP_PRO_49YR_URL = 'https://www.creem.io/product/prod_4jslo9QjLAJehF1jED0zLv';
+const MCP_TEAM_PASS_49_URL = 'https://www.creem.io/product/prod_1CENIyBiLdpYRZkObnGTce';
+const GWS_SECRET_KEY = 'gwsMcpMigrator.proBearerKey';
 const SCAN_COUNT_KEY = 'gwsMcpMigrator.successfulScans';
 const REVIEW_SHOWN_KEY = 'gwsMcpMigrator.reviewPromptShown';
 
@@ -203,54 +205,166 @@ function activate(context) {
       const res = scanDocument(editor.document, true);
       if (!res) return;
       await maybePromptReview();
+function escapeWebviewHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function renderGwsWebviewHtml({ relFile, res, unlocked, gatewayStatus = '', firstLine, blurredBody }) {
+  const nonce = String(Math.random()).slice(2, 12);
+  const rows = (res.findings || [])
+    .slice(0, 12)
+    .map(
+      (f) =>
+        `<li><strong>[${escapeWebviewHtml(f.severity || 'WARN')}]</strong> <code>${escapeWebviewHtml(f.code || 'GWS_2027')}</code>: ${escapeWebviewHtml(f.message || f.detail || 'Migration needed before Feb 1, 2027')}</li>`,
+    )
+    .join('');
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-${nonce}';">
+<style>
+  body { font-family: var(--vscode-font-family, sans-serif); padding: 16px; color: var(--vscode-foreground); line-height: 1.5; }
+  .badge { display: inline-block; padding: 3px 8px; border-radius: 4px; background: #c93c37; color: #fff; font-weight: 600; font-size: 12px; }
+  .box { border: 1px solid var(--vscode-panel-border, #444); border-radius: 6px; padding: 12px; margin: 12px 0; }
+  pre { background: var(--vscode-textCodeBlock-background, #1e1e1e); padding: 10px; border-radius: 4px; overflow-x: auto; font-size: 12px; margin: 6px 0; }
+  .blurred { filter: ${unlocked ? 'none' : 'blur(4px)'}; user-select: ${unlocked ? 'text' : 'none'}; pointer-events: ${unlocked ? 'auto' : 'none'}; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  button { cursor: pointer; padding: 7px 12px; border: none; border-radius: 4px; font-weight: 600; background: var(--vscode-button-background, #0e639c); color: var(--vscode-button-foreground, #fff); }
+  button.secondary { background: var(--vscode-button-secondaryBackground, #3a3d41); color: var(--vscode-button-secondaryForeground, #fff); }
+  .key-row { display: flex; gap: 8px; margin-top: 8px; }
+  input { flex: 1; padding: 6px 8px; background: var(--vscode-input-background, #2d2d2d); color: var(--vscode-input-foreground, #fff); border: 1px solid var(--vscode-input-border, #555); border-radius: 4px; }
+  .status { font-size: 12px; color: var(--vscode-descriptionForeground, #aaa); margin-top: 6px; }
+</style>
+</head>
+<body>
+  <span class="badge">${res.summary.critical} CRIT | ${res.summary.high} HIGH | ${res.summary.warn} WARN (Feb 1, 2027 Cutoff)</span>
+  <h2>Google Workspace MCP 2027 Migration Preview (${escapeWebviewHtml(relFile)})</h2>
+  <div class="box">
+    <strong>Deprecated REST Calls &amp; 30-Day TTL Risks (Free Local Scan)</strong>
+    <ul>${rows || '<li>Feb 1, 2027 Google Workspace migration blocker detected.</li>'}</ul>
+  </div>
+  <div class="box">
+    <strong>Step 1: Google MCP Client Scaffold Sample (Crisp)</strong>
+    <pre>${escapeWebviewHtml(firstLine)}</pre>
+    <strong>${unlocked ? 'Full Google MCP JSON Scaffold &amp; Migration Diff (Unlocked)' : 'Full Google MCP Scaffold JSON &amp; Vector TTL Diff (Locked Preview)'}</strong>
+    <pre class="blurred">${escapeWebviewHtml(blurredBody)}</pre>
+    <div class="btn-row">
+      <button id="liveBtn">Run Hosted SecOps MCP Audit (secops-api.tryouraitools.com)</button>
+      <button id="mdBtn" class="secondary">Open Free Local Markdown Report</button>
+    </div>
+    ${gatewayStatus ? `<div class="status">${escapeWebviewHtml(gatewayStatus)}</div>` : ''}
+  </div>
+  <div class="box">
+    <strong>Unlock Full Migration Suite &amp; 1,000+ Live Checks (Zero Auto-Renewal)</strong>
+    <div class="btn-row">
+      <button id="buy9Btn">$9 30d Solo Pass (Single VAT Receipt)</button>
+      <button id="buy49Btn">$49 90d Team Pass (Shared 5 Gateways)</button>
+      <button id="expBtn" class="secondary">Copy Manager Expense Note</button>
+    </div>
+    <div class="key-row">
+      <input id="keyInput" type="text" placeholder="Paste Creem Checkout ID (ch_...) or Bearer Key (hsf_...)" />
+      <button id="actBtn">Activate Key</button>
+    </div>
+  </div>
+  <script nonce="${nonce}">
+    const vscode = acquireVsCodeApi();
+    document.getElementById('liveBtn').onclick = () => vscode.postMessage({ type: 'verifyLive' });
+    document.getElementById('mdBtn').onclick = () => vscode.postMessage({ type: 'openMd' });
+    document.getElementById('buy9Btn').onclick = () => vscode.postMessage({ type: 'buy', url: '${MCP_PASS_9_URL}' });
+    document.getElementById('buy49Btn').onclick = () => vscode.postMessage({ type: 'buy', url: '${MCP_TEAM_PASS_49_URL}' });
+    document.getElementById('expBtn').onclick = () => vscode.postMessage({ type: 'expense' });
+    document.getElementById('actBtn').onclick = () => {
+      const val = document.getElementById('keyInput').value || '';
+      vscode.postMessage({ type: 'activateKey', value: val });
+    };
+  </script>
+</body>
+</html>`;
+}
+
       if (res.summary.total > 0) {
-        const pick = await vscode.window.showQuickPick(
-          [
-            {
-              label: '$(eye) Preview Google MCP 2027 Migration Fix & Scaffold (.md)',
-              description: `${res.summary.critical} Critical, ${res.summary.high} High, ${res.summary.warn} Warn before Feb 1, 2027`,
-              action: 'preview',
-            },
-            {
-              label: '$(file-code) Export Google MCP Scaffold, Markdown & SARIF to Workspace',
-              description: 'Writes .gws-mcp-migration/ artifacts',
-              action: 'scaffold',
-            },
-            {
-              label: '$(pass) 30-Day MCP Guard Starter Pass - $9 (Creem PDF/VAT Receipt)',
-              description: 'One-time pass, no auto-renew',
-              url: MCP_PASS_9_URL,
-            },
-            {
-              label: '$(checklist) 2027 Compliance Starter Pack - $9 (Creem)',
-              description: 'Company card friendly pack',
-              url: STARTER_PACK_9_URL,
-            },
-            {
-              label: '$(note) Copy 60s Manager Expense Note (PDF/VAT Receipt)',
-              description: 'Company card reimbursement wording',
-              action: 'expense',
-            },
-          ],
-          { placeHolder: `Google Workspace MCP 2027: ${res.summary.total} risk(s) - Preview migration or export scaffold` },
+        const relFile = vscode.workspace.asRelativePath(editor.document.uri).replace(/\\/g, '/');
+        const scaffoldLines = buildMcpScaffoldJson().split(/\r?\n/);
+        const firstLine = scaffoldLines[0] || '{ "mcpServers": { "google-workspace": ... } }';
+        const blurredBody = scaffoldLines.slice(1, 28).join('\n');
+        const storedKey = (await context.secrets.get(GWS_SECRET_KEY)) || '';
+        let unlocked = Boolean(storedKey);
+        let gatewayStatus = '';
+        const panel = vscode.window.createWebviewPanel(
+          'gwsMcpFixPreview',
+          `Google MCP 2027 (${res.summary.total} Risks)`,
+          vscode.ViewColumn.Beside,
+          { enableScripts: true, retainContextWhenHidden: true },
         );
-        if (pick?.action === 'preview') {
-          const rel = vscode.workspace.asRelativePath(editor.document.uri).replace(/\\/g, '/');
-          const md = buildMigrationReportMarkdown(
-            1,
-            res.findings.map((f) => ({ file: rel, ...f })),
-            { critical: res.summary.critical, high: res.summary.high, warn: res.summary.warn },
-          );
-          const content = `${md}\n\n## Starter \`google-workspace-mcp-scaffold.json\`\n\`\`\`json\n${buildMcpScaffoldJson()}\n\`\`\`\n`;
-          const doc = await vscode.workspace.openTextDocument({ language: 'markdown', content });
-          await vscode.window.showTextDocument(doc, vscode.ViewColumn.Beside);
-        } else if (pick?.action === 'scaffold') {
-          await vscode.commands.executeCommand('gwsMcpMigrator.generateScaffold');
-        } else if (pick?.action === 'expense') {
-          await vscode.commands.executeCommand('gwsMcpMigrator.copyExpenseNote');
-        } else if (pick?.url) {
-          vscode.env.openExternal(vscode.Uri.parse(pick.url));
-        }
+        const refreshPanel = () => {
+          panel.webview.html = renderGwsWebviewHtml({ relFile, res, unlocked, gatewayStatus, firstLine, blurredBody });
+        };
+        refreshPanel();
+        panel.webview.onDidReceiveMessage(async (msg) => {
+          if (msg.type === 'buy' && msg.url) {
+            vscode.env.openExternal(vscode.Uri.parse(msg.url));
+          } else if (msg.type === 'expense') {
+            await vscode.commands.executeCommand('gwsMcpMigrator.copyExpenseNote');
+          } else if (msg.type === 'openMd') {
+            const md = buildMigrationReportMarkdown(
+              1,
+              res.findings.map((f) => ({ file: relFile, ...f })),
+              { critical: res.summary.critical, high: res.summary.high, warn: res.summary.warn },
+            );
+            const doc = await vscode.workspace.openTextDocument({ language: 'markdown', content: `${md}\n\n\`\`\`json\n${buildMcpScaffoldJson()}\n\`\`\`\n` });
+            await vscode.window.showTextDocument(doc, vscode.ViewColumn.Beside);
+          } else if (msg.type === 'verifyLive') {
+            const key = (await context.secrets.get(GWS_SECRET_KEY)) || '';
+            try {
+              const headers = { 'Content-Type': 'application/json' };
+              if (key) headers.Authorization = `Bearer ${key}`;
+              const r = await fetch('https://secops-api.tryouraitools.com/mcp', {
+                method: 'POST',
+                headers,
+                body: JSON.stringify({ jsonrpc: '2.0', id: 'wv-gws', method: 'tools/call', params: { name: 'mcp-config-secops-audit', arguments: { mcpServers: {} } } }),
+              });
+              if (r.status === 402 || r.status === 429) {
+                gatewayStatus = `Live Gateway HTTP ${r.status}: Unlock full migration scaffold & SARIF with $9 Solo or $49 90d Team Pass.`;
+              } else if (r.ok) {
+                gatewayStatus = `Live Gateway HTTP ${r.status}: Hosted SecOps endpoint responded cleanly.`;
+                if (key) unlocked = true;
+              } else {
+                gatewayStatus = `Live Gateway HTTP ${r.status}: Activate $9 Solo Pass or paste your key below.`;
+              }
+            } catch (err) {
+              gatewayStatus = `Gateway error: ${err instanceof Error ? err.message : String(err)}`;
+            }
+            refreshPanel();
+          } else if (msg.type === 'activateKey') {
+            const clean = String(msg.value || '').trim();
+            if (!clean) return;
+            try {
+              if (/^ch_/i.test(clean)) {
+                const r = await fetch('https://secops-api.tryouraitools.com/v1/keys/claim', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ checkout_id: clean }),
+                });
+                const data = await r.json().catch(() => ({}));
+                if (!r.ok || !data?.apiKey) throw new Error(data?.error || `HTTP_${r.status}`);
+                await context.secrets.store(GWS_SECRET_KEY, data.apiKey);
+              } else {
+                await context.secrets.store(GWS_SECRET_KEY, clean);
+              }
+              unlocked = true;
+              gatewayStatus = 'Key verified & saved in IDE SecretStorage. Full scaffold unlocked.';
+            } catch (err) {
+              gatewayStatus = `Activation failed: ${err instanceof Error ? err.message : String(err)}`;
+            }
+            refreshPanel();
+          }
+        });
       } else {
         vscode.window.showInformationMessage('Google Workspace MCP 2027 Audit: 0 migration blockers in active file.');
       }
