@@ -1,5 +1,10 @@
 # Google Workspace MCP 2027 Migrator (Open VSX, VS Code & GitHub Action)
 
+- **Install on VS Code Marketplace**: [marketplace.visualstudio.com/items?itemName=flyinghippo.google-workspace-mcp-2027-migrator](https://marketplace.visualstudio.com/items?itemName=flyinghippo.google-workspace-mcp-2027-migrator)
+- **Install on Open VSX (Cursor / Windsurf / VSCodium)**: [open-vsx.org/extension/flyinghippo/google-workspace-mcp-2027-migrator](https://open-vsx.org/extension/flyinghippo/google-workspace-mcp-2027-migrator)
+- **GitHub Marketplace Action**: [github.com/marketplace/actions/google-workspace-mcp-2027-migrator](https://github.com/marketplace/actions/google-workspace-mcp-2027-migrator)
+- **Free Companion Web Tool**: [tryouraitools.com/kit/](https://tryouraitools.com/kit/?utm_source=github&utm_medium=readme&utm_campaign=gws_mcp_2027)
+
 Prepare AI agents for Google's **Feb 1, 2027 Workspace AI Tools Addendum** directly inside Cursor, Windsurf, VSCodium, and VS Code with **100% local zero-upload static scanning**. Company card friendly: instant Creem PDF/VAT receipt for 60-second expense reimbursement.
 
 > **Free Local Cutoff Scanner + Ready-to-Use MCP Scaffolds & Compliance Packs:**
