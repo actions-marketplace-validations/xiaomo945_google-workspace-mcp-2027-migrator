@@ -1,5 +1,7 @@
 # Google Workspace MCP 2027 Migrator (Open VSX, VS Code & GitHub Action)
 
+![Google Workspace MCP 2027 Migrator](media/banner.png)
+
 - **Install on VS Code Marketplace**: [marketplace.visualstudio.com/items?itemName=flyinghippo.google-workspace-mcp-2027-migrator](https://marketplace.visualstudio.com/items?itemName=flyinghippo.google-workspace-mcp-2027-migrator)
 - **Install on Open VSX (Cursor / Windsurf / VSCodium)**: [open-vsx.org/extension/flyinghippo/google-workspace-mcp-2027-migrator](https://open-vsx.org/extension/flyinghippo/google-workspace-mcp-2027-migrator)
 - **GitHub Marketplace Action**: [github.com/marketplace/actions/google-workspace-mcp-2027-migrator](https://github.com/marketplace/actions/google-workspace-mcp-2027-migrator)
