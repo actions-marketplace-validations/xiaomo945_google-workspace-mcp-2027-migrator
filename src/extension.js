@@ -13,8 +13,6 @@ const {
 const KIT_URL = 'https://tryouraitools.com/kit/?utm_source=openvsx&utm_medium=ext&utm_campaign=gws_mcp_2027';
 const STARTER_PACK_9_URL = 'https://www.creem.io/product/prod_4PLpRylHKkJvatLkeJQiUX';
 const MCP_PASS_9_URL = 'https://www.creem.io/product/prod_34dKCEf27Tx4xWTisGufUx';
-const MCP_STARTER_19_URL = 'https://www.creem.io/product/prod_6NCTbAQpNbz0gJk1asA9P1';
-const MCP_PRO_49YR_URL = 'https://www.creem.io/product/prod_4jslo9QjLAJehF1jED0zLv';
 const MCP_TEAM_PASS_49_URL = 'https://www.creem.io/product/prod_1CENIyBiLdpYRZkObnGTce';
 const GWS_SECRET_KEY = 'gwsMcpMigrator.proBearerKey';
 const SCAN_COUNT_KEY = 'gwsMcpMigrator.successfulScans';
@@ -32,7 +30,7 @@ const EXPENSE_NOTE = [
   'Ahead of Google Workspace AI Tools Addendum enforcement on Feb 1, 2027 (mandatory migration off direct agent REST calls to Google MCP + 30-day vector retention cap), I am requesting company-card reimbursement for:',
   '- 2027 Compliance Starter Pack ($9 one-time): https://www.creem.io/product/prod_4PLpRylHKkJvatLkeJQiUX',
   '- 30-Day MCP Guard Starter Pass ($9 one-time, no auto-renew): https://www.creem.io/product/prod_34dKCEf27Tx4xWTisGufUx',
-  '- MCP Security & Migration Pro ($49/yr, 10,000 live checks/mo): https://www.creem.io/product/prod_4jslo9QjLAJehF1jED0zLv',
+  '- 90-Day Team Pass ($49 one-time, up to 5 devs, 15,000 shared checks, zero auto-renew): https://www.creem.io/product/prod_1CENIyBiLdpYRZkObnGTce',
   '',
   'Creem issues an instant PDF tax/VAT invoice immediately at checkout.',
   'Best regards,'
@@ -406,11 +404,11 @@ function renderGwsWebviewHtml({ relFile, res, unlocked, gatewayStatus = '', firs
       await vscode.window.showTextDocument(doc);
       const next = await vscode.window.showInformationMessage(
         'Exported Google MCP scaffold, Markdown audit plan & SARIF 2.1.0 to .gws-mcp-migration/.',
-        'Get $9 Starter Pass',
-        'Get $49/yr Pro Pack'
+        'Get $9 30d Solo Pass',
+        'Get $49 90d Team Pass'
       );
-      if (next === 'Get $9 Starter Pass') vscode.env.openExternal(vscode.Uri.parse(MCP_PASS_9_URL));
-      if (next === 'Get $49/yr Pro Pack') vscode.env.openExternal(vscode.Uri.parse(MCP_PRO_49YR_URL));
+      if (next === 'Get $9 30d Solo Pass') vscode.env.openExternal(vscode.Uri.parse(MCP_PASS_9_URL));
+      if (next === 'Get $49 90d Team Pass') vscode.env.openExternal(vscode.Uri.parse(MCP_TEAM_PASS_49_URL));
     }),
 
     vscode.commands.registerCommand('gwsMcpMigrator.openToolkit', () => {
@@ -422,12 +420,12 @@ function renderGwsWebviewHtml({ relFile, res, unlocked, gatewayStatus = '', firs
       const choice = await vscode.window.showInformationMessage(
         '60s Manager Expense Note copied to clipboard (instant Creem PDF/VAT receipt).',
         'Get $9 Starter Pack',
-        'Get $19/mo Starter',
-        'Get $49/yr Pro'
+        'Get $9 30d Solo Pass',
+        'Get $49 90d Team Pass'
       );
       if (choice === 'Get $9 Starter Pack') vscode.env.openExternal(vscode.Uri.parse(STARTER_PACK_9_URL));
-      if (choice === 'Get $19/mo Starter') vscode.env.openExternal(vscode.Uri.parse(MCP_STARTER_19_URL));
-      if (choice === 'Get $49/yr Pro') vscode.env.openExternal(vscode.Uri.parse(MCP_PRO_49YR_URL));
+      if (choice === 'Get $9 30d Solo Pass') vscode.env.openExternal(vscode.Uri.parse(MCP_PASS_9_URL));
+      if (choice === 'Get $49 90d Team Pass') vscode.env.openExternal(vscode.Uri.parse(MCP_TEAM_PASS_49_URL));
     })
   );
 

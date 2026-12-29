@@ -184,7 +184,7 @@ function buildMigrationReportMarkdown(scannedFiles, allFindings) {
     '---',
     '- **2027 Compliance Starter Pack ($9 via Creem, instant PDF/VAT receipt)**: https://www.creem.io/product/prod_4PLpRylHKkJvatLkeJQiUX',
     '- **30-Day MCP Guard Starter Pass ($9 via Creem, no auto-renew)**: https://www.creem.io/product/prod_34dKCEf27Tx4xWTisGufUx',
-    '- **MCP Security & FinOps Starter ($19/mo via Creem)**: https://www.creem.io/product/prod_6NCTbAQpNbz0gJk1asA9P1',
+    '- **90-Day Team Pass ($49 one-time via Creem, up to 5 devs, 15,000 shared checks, zero auto-renew)**: https://www.creem.io/product/prod_1CENIyBiLdpYRZkObnGTce',
     '- **Full 2027 Compliance Toolkit Catalog**: https://tryouraitools.com/kit/?utm_source=openvsx&utm_medium=ext&utm_campaign=gws_mcp_2027'
   );
   return lines.join('\n');

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4 - 2026-12-29
+
+- Aligned all active pricing, README comparison table, expense note, and notifications to unified Track B one-time passes: `2 free calls/day per IP`, `$9` 30-Day Solo Pass (`prod_34dKCEf27Tx4xWTisGufUx`, 1,000 checks, zero auto-renew), and `$49` 90-Day Team Pass (`prod_1CENIyBiLdpYRZkObnGTce`, up to 5 devs, 15,000 shared checks, zero auto-renew). Removed legacy `$19/mo` (`prod_6NCT`) and `$49/yr` (`prod_4jslo`) active offers.
+
 ## 1.0.3 - 2026-12-26
 
 - Upgraded StatusBar click into an interactive Google Workspace Feb 1, 2027 MCP Migration Webview Panel (`createWebviewPanel`) featuring CSS `blur(4px)` MCP scaffold & audit preview, live `secops-api.tryouraitools.com` verification, `$9` 30d Solo / `$49` 90d Team Pass (`prod_1CENIyBiLdpYRZkObnGTce`), and inline `ch_...` license activation.
