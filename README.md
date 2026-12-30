@@ -11,9 +11,9 @@ Prepare AI agents for Google's **Feb 1, 2027 Workspace AI Tools Addendum** direc
 
 | Tier | Capabilities Included | Price | Instant Action (Company Card VAT Receipt) |
 | :--- | :--- | :---: | :--- |
-| **Free Cutoff Scanner + Scaffold** | Unlimited Feb 1 REST/SDK/Vector TTL scan + `.gws-mcp-migration/` scaffold + **Free Online Audit Toolkit** | `$0` | [Free Online Security Audit](https://tryouraitools.com/tools/vibecheck-rls-claude-audit/?utm_source=openvsx&utm_medium=readme&utm_campaign=gws_mcp_2027) · [Toolkit Hub](https://tryouraitools.com/kit/?utm_source=openvsx&utm_medium=readme&utm_campaign=gws_mcp_2027) |
-| **30-Day Solo Pass & Pack** | 2027 Compliance Starter Pack (`$9`) + 30-Day MCP Guard Solo Pass (`$9` one-time, 1,000 checks, zero auto-renew) | **`$9` / 30d** | [Compliance Pack ($9)](https://www.creem.io/product/prod_4PLpRylHKkJvatLkeJQiUX?utm_source=openvsx&utm_medium=readme&utm_campaign=gws_mcp_2027) · [MCP Solo Pass ($9)](https://www.creem.io/product/prod_34dKCEf27Tx4xWTisGufUx?utm_source=openvsx&utm_medium=readme&utm_campaign=gws_mcp_2027) |
-| **90-Day Team Pass (Up to 5 Devs)** | **15,000 shared live checks/90d** across all Track B compliance gateways + CI migration checks (one-time, zero auto-renew, single VAT receipt) | **`$49` / 90d** | [Get $49 Team Pass (5 Devs)](https://www.creem.io/product/prod_1CENIyBiLdpYRZkObnGTce?utm_source=openvsx&utm_medium=readme&utm_campaign=gws_mcp_2027) |
+| **Free Cutoff Scanner + Scaffold** | Unlimited Feb 1 REST/SDK/Vector TTL scan + `.gws-mcp-migration/` scaffold + **Free Online Audit Toolkit** | `$0` | [Free Online Security Audit](https://tryouraitools.com/tools/vibecheck-rls-claude-audit/?utm_source=github&utm_medium=readme&utm_campaign=gws_mcp_2027) · [Toolkit Hub](https://tryouraitools.com/kit/?utm_source=github&utm_medium=readme&utm_campaign=gws_mcp_2027) |
+| **30-Day Solo Pass & Pack** | 2027 Compliance Starter Pack (`$9`) + 30-Day MCP Guard Solo Pass (`$9` one-time, 1,000 checks, zero auto-renew) | **`$9` / 30d** | [Compliance Pack ($9)](https://www.creem.io/product/prod_4PLpRylHKkJvatLkeJQiUX?utm_source=github&utm_medium=readme&utm_campaign=gws_mcp_2027) · [MCP Solo Pass ($9)](https://www.creem.io/product/prod_34dKCEf27Tx4xWTisGufUx?utm_source=github&utm_medium=readme&utm_campaign=gws_mcp_2027) |
+| **90-Day Team Pass (Up to 5 Devs)** | **15,000 shared live checks/90d** across all Track B compliance gateways + CI migration checks (one-time, zero auto-renew, single VAT receipt) | **`$49` / 90d** | [Get $49 Team Pass (5 Devs)](https://www.creem.io/product/prod_1CENIyBiLdpYRZkObnGTce?utm_source=github&utm_medium=readme&utm_campaign=gws_mcp_2027) |
 
 > **60-Second Expense Approval**: Run `Google Workspace MCP 2027: Copy 60s Manager Expense Note (PDF/VAT Receipt)` in Command Palette.
 
@@ -50,4 +50,4 @@ Run **`Google Workspace MCP 2027: Export Migration Plan, MCP Scaffold & SARIF`**
 ```
 
 ## Related Compliance Toolkits
-- **Full 2027 Developer & Compliance Toolkit Catalog**: [tryouraitools.com/kit/](https://tryouraitools.com/kit/?utm_source=openvsx&utm_medium=ext&utm_campaign=gws_mcp_2027)
+- **Full 2027 Developer & Compliance Toolkit Catalog**: [tryouraitools.com/kit/](https://tryouraitools.com/kit/?utm_source=github&utm_medium=readme&utm_campaign=gws_mcp_2027)
